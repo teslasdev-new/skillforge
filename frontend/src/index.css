@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --breakpoint-md: 50rem;
+}
+
+@keyframes card-enter {
+  from { transform: translateX(var(--slide, 20px)) rotate(0.6deg); }
+  to { transform: translateX(0) rotate(0); }
+}
+
+@keyframes blue-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(60px, -65px, 0) scale(1.12); }
+}
+
+@keyframes blue-float {
+  0%, 100% { transform: translateY(0) rotate(12deg); }
+  50% { transform: translateY(-24px) rotate(28deg); }
+}
+
+@keyframes rise-in {
+  from { transform: translateY(24px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes badge-bob {
+  0%, 100% { transform: translateY(0) rotate(4deg); }
+  50% { transform: translateY(-6px) rotate(1deg); }
+}
