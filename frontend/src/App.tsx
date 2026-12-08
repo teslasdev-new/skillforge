@@ -39,12 +39,12 @@ type Tutor = {
   role: string;
   area: string;
   bio: string;
-  image: string;
+  image: string | null;
   initials: string;
   tags: string[];
   color: string;
-  portfolio: string;
-  social: string;
+  portfolio?: string;
+  social?: string;
   github?: string;
 };
 
@@ -97,6 +97,37 @@ const tutors: Tutor[] = [
     color: "#171717",
     portfolio: "https://logicprime.bubbleapps.io/version-test",
     social: "https://www.linkedin.com/in/adepitan-prosper-588716366",
+  },
+  {
+    name: "Akinniyi Anuoluwa",
+    role: "Data Analyst",
+    area: "DATA ANALYSIS",
+    bio: "Build practical data analysis skills and learn how to turn datasets into clear insights that support better decisions.",
+    image: "/images/mentor-akinniyi-anuoluwa.jpeg",
+    initials: "AA",
+    tags: ["Data analysis", "Insights"],
+    color: "#e52b80",
+  },
+  {
+    name: "Samuel Adepoju",
+    role: "Product Designer",
+    area: "PRODUCT DESIGN",
+    bio: "Learn to shape useful, intuitive digital experiences, from understanding user needs to crafting polished product interfaces.",
+    image: null,
+    initials: "SA",
+    tags: ["Product design", "UX/UI"],
+    color: "#1466ff",
+    portfolio: "https://samueloa.vercel.app/",
+  },
+  {
+    name: "Tomiwa Monehin",
+    role: "DevOps Engineer",
+    area: "DEVOPS",
+    bio: "Learn practical DevOps workflows for building, deploying, and maintaining reliable software, with an emphasis on automation and cloud tooling.",
+    image: "/images/mentor-tomiwa-monehin.jpeg",
+    initials: "TM",
+    tags: ["DevOps", "Cloud & automation"],
+    color: "#49382d",
   },
 ];
 
@@ -207,13 +238,13 @@ function Portrait({
   initials,
   className = "",
 }: {
-  image: string;
+  image: string | null;
   name: string;
   initials: string;
   className?: string;
 }) {
   const [failed, setFailed] = useState(false);
-  return failed ? (
+  return !image || failed ? (
     <svg viewBox="0 0 400 440" role="img" aria-label={name} className={className}>
       <rect width="400" height="440" fill="#c6c4dc" />
       <circle cx="200" cy="160" r="80" fill="#9994b1" />
@@ -887,38 +918,44 @@ function App() {
                         </span>
                       ))}
                     </div>
-                    <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[#eeecf0] pt-1">
-                      <a
-                        href={tutor.portfolio}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${tutor.name} portfolio`}
-                        className={`flex min-h-11 items-center gap-1.5 text-xs font-medium ${focus}`}
-                      >
-                        <Icon name="globe" className="!h-4 !w-4" /> Portfolio{" "}
-                        <Icon name="external" className="!h-3 !w-3" />
-                      </a>
-                      <a
-                        href={tutor.social}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`${tutor.name} on LinkedIn`}
-                        className={`flex min-h-11 items-center text-sm font-bold ${focus}`}
-                      >
-                        in <Icon name="external" className="ml-1 !h-3 !w-3" />
-                      </a>
-                      {tutor.github && (
-                        <a
-                          href={tutor.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${tutor.name} on GitHub`}
-                          className={`flex min-h-11 items-center gap-1.5 text-xs font-medium ${focus}`}
-                        >
-                          GitHub <Icon name="external" className="!h-3 !w-3" />
-                        </a>
-                      )}
-                    </div>
+                    {(tutor.portfolio || tutor.social || tutor.github) && (
+                      <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-[#eeecf0] pt-1">
+                        {tutor.portfolio && (
+                          <a
+                            href={tutor.portfolio}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${tutor.name} portfolio`}
+                            className={`flex min-h-11 items-center gap-1.5 text-xs font-medium ${focus}`}
+                          >
+                            <Icon name="globe" className="!h-4 !w-4" /> Portfolio{" "}
+                            <Icon name="external" className="!h-3 !w-3" />
+                          </a>
+                        )}
+                        {tutor.social && (
+                          <a
+                            href={tutor.social}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${tutor.name} on LinkedIn`}
+                            className={`flex min-h-11 items-center text-sm font-bold ${focus}`}
+                          >
+                            in <Icon name="external" className="ml-1 !h-3 !w-3" />
+                          </a>
+                        )}
+                        {tutor.github && (
+                          <a
+                            href={tutor.github}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${tutor.name} on GitHub`}
+                            className={`flex min-h-11 items-center gap-1.5 text-xs font-medium ${focus}`}
+                          >
+                            GitHub <Icon name="external" className="!h-3 !w-3" />
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </article>
               </div>
