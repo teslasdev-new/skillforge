@@ -113,7 +113,7 @@ const tutors: Tutor[] = [
     role: "Product Designer",
     area: "PRODUCT DESIGN",
     bio: "Learn to shape useful, intuitive digital experiences, from understanding user needs to crafting polished product interfaces.",
-    image: null,
+    image: "/images/mentor-samuel-adepoju.jpeg",
     initials: "SA",
     tags: ["Product design", "UX/UI"],
     color: "#1466ff",
