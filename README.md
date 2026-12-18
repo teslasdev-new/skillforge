@@ -8,7 +8,7 @@ The app is split into `frontend/` (React + Vite) and `backend/` (Express + Supab
 
    ```sh
    supabase login
-   supabase link --project-ref nzplusndqenjyigpdrlw
+   supabase link --project-ref yubraqvnxmjtckklvalw
    npm run db:push
    ```
 
